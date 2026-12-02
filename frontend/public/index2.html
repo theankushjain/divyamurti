@@ -351,6 +351,14 @@ body.dopen .scrim{opacity:1;pointer-events:auto}body.dopen .drawer{transform:non
 .hint{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;margin-top:.8rem;color:#E9CF98}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(217,184,112,.55)}100%{box-shadow:0 0 0 18px rgba(217,184,112,0)}}
 .navr{display:flex;align-items:center;gap:.7rem}
+.vol{display:flex;align-items:center;gap:.5rem;border:1px solid rgba(43,26,18,.22);border-radius:99px;padding:2px 12px 2px 2px;transition:background-color .25s}
+.vol .snd{border:0}
+.vol input{-webkit-appearance:none;appearance:none;width:84px;height:3px;border-radius:3px;background:linear-gradient(var(--maroon),var(--maroon)) 0/var(--p,18%) 100% no-repeat,rgba(43,26,18,.18);cursor:pointer;opacity:.55;transition:opacity .25s}
+.vol.on input{opacity:1}
+.vol input::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:var(--saffron);border:2px solid var(--marble);box-shadow:0 1px 4px rgba(0,0,0,.3);transition:transform .15s var(--ease)}
+.vol input::-webkit-slider-thumb:hover{transform:scale(1.2)}
+.vol input::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:var(--saffron);border:2px solid var(--marble)}
+@media (max-width:640px){.vol input{width:44px}.vol{padding-right:8px;gap:.2rem}.vol .snd{width:38px;height:38px}.logo b{white-space:nowrap;font-size:1.25rem}.logo svg{width:34px;height:34px}.navr{gap:.3rem}}
 .snd{width:44px;height:44px;border-radius:50%;border:1px solid rgba(43,26,18,.22);background:transparent;display:grid;place-items:center;cursor:pointer;transition:background-color .25s,transform .16s var(--ease)}
 .snd:hover{background:var(--sand)}.snd:active{transform:scale(.94)}
 .snd .bars{display:flex;gap:2.5px;align-items:flex-end;height:14px}
@@ -427,7 +435,7 @@ body.dopen .scrim{opacity:1;pointer-events:auto}body.dopen .drawer{transform:non
     </ul></nav>
     <div class="navr">
     <a href="#/murtis" class="btn cta" data-testid="nav-enquire-btn">Explore Murtis <span class="ar">→</span></a>
-    <button class="snd" id="snd" aria-label="Temple sounds" aria-pressed="false" title="Temple sounds" data-testid="sound-toggle-btn"><span class="bars"><i></i><i></i><i></i><i></i></span></button>
+    <div class="vol"><button class="snd" id="snd" aria-label="Temple music" aria-pressed="false" title="Temple music" data-testid="sound-toggle-btn"><span class="bars"><i></i><i></i><i></i><i></i></span></button><input type="range" id="vol" min="0" max="100" value="18" aria-label="Music volume" data-testid="volume-slider"></div>
     <button class="burger" id="burger" aria-label="Menu" data-testid="nav-burger"><i></i><i></i></button>
     </div>
   </div>
@@ -625,8 +633,9 @@ body.dopen .scrim{opacity:1;pointer-events:auto}body.dopen .drawer{transform:non
   <div class="bd"><div id="dsum"></div><div class="formhost" data-src="drawer"></div></div>
 </aside>
 
-<div class="pv" data-testid="preview-banner"><span class="flame"></span>Design preview · forms are not saved · tap ♪ for temple sounds</div>
+<div class="pv" data-testid="preview-banner"><span class="flame"></span>Design preview · forms are not saved · tap ♪ for temple music</div>
 
+<audio id="bgm" src="https://customer-assets-cm19k8pv.emergentagent.net/job_marble-deities-1--4om97wq2/artifacts/25a34672818ed537_maksymmalko-spiritual-healing-music-304093.mp3" loop preload="none" crossorigin="anonymous"></audio>
 <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
 <script>
 const M=[
@@ -675,7 +684,7 @@ const formHTML=k=>`<form class="f" data-testid="${k}-enquiry-form" novalidate>
   <button class="btn" type="submit" data-testid="${k}-submit-btn">Send enquiry <span class="ar">→</span></button>
   <p class="note">We reply within one working day. Your details are never shared.</p></form>
   <div class="ok" data-testid="${k}-success"><svg class="diya" viewBox="0 0 100 80"><path d="M10 50h80c-4 14-20 22-40 22S14 64 10 50z" fill="#B8892B"/><path d="M50 8c7 12 8 22 0 32c-8-10-7-20 0-32z" fill="#D9661F"><animate attributeName="d" dur="1.4s" repeatCount="indefinite" values="M50 8c7 12 8 22 0 32c-8-10-7-20 0-32z;M50 5c9 13 7 24 0 35c-7-11-9-22 0-35z;M50 8c7 12 8 22 0 32c-8-10-7-20 0-32z"/></path><circle cx="50" cy="32" r="16" fill="#FFD48A" opacity=".25"/></svg><h4>Dhanyavaad <span class="deva">धन्यवाद</span></h4><p class="lede" style="margin:.6rem auto 0">Your enquiry has reached our karigars. We'll call you within one working day.</p></div>`;
-$$('.formhost').forEach(h=>{h.innerHTML=formHTML(h.dataset.src);h.querySelector('form').addEventListener('submit',e=>{e.preventDefault();const f=e.target,n=f.querySelector('input'),p=f.querySelector('[type=tel]');if(!n.value.trim()||!p.value.trim()){[n,p].forEach(i=>!i.value.trim()&&i.animate([{transform:'translateX(0)'},{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'translateX(0)'}],{duration:260}));return}h.classList.add('sent');if(A.on)bell(659,.35)})});
+$$('.formhost').forEach(h=>{h.innerHTML=formHTML(h.dataset.src);h.querySelector('form').addEventListener('submit',e=>{e.preventDefault();const f=e.target,n=f.querySelector('input'),p=f.querySelector('[type=tel]');if(!n.value.trim()||!p.value.trim()){[n,p].forEach(i=>!i.value.trim()&&i.animate([{transform:'translateX(0)'},{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'translateX(0)'}],{duration:260}));return}h.classList.add('sent');if(A.on)shankh()})});
 
 /* drawer */
 const openD=m=>{$('#dsum').innerHTML=`<div class="dsum"><img src="${src(m.img)}" alt=""><div><b>${m.name}</b><small>${m.size} · ${m.finish}</small></div></div>`;$('.drawer .formhost').classList.remove('sent');document.body.classList.add('dopen');lenis&&lenis.stop()};
@@ -757,15 +766,20 @@ function ac(){if(A.ctx)return A.ctx;const c=A.ctx=new(window.AudioContext||windo
  A.fx=c.createGain();A.fx.gain.value=.9;A.fx.connect(c.destination);A.fx.connect(A.rev);return c}
 function bell(f=523,v=.5){const c=ac();c.resume();const t=c.currentTime+.01;
  [[1,1,5],[1.004,.6,5],[2.0,.55,3.6],[2.76,.4,2.8],[5.4,.22,1.6],[8.93,.1,.9],[.5,.35,6]].forEach(([r,g,d])=>{const o=c.createOscillator(),e=c.createGain();o.frequency.value=f*r;e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(g*v*.35,t+.004);e.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(e);e.connect(A.fx);o.start(t);o.stop(t+d+.1)})}
-function pluck(f,t){const c=A.ctx,lp=c.createBiquadFilter(),e=c.createGain();lp.type='lowpass';lp.Q.value=7;lp.frequency.setValueAtTime(f*9,t);lp.frequency.exponentialRampToValueAtTime(f*2.2,t+3.2);
- e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(.05,t+.03);e.gain.exponentialRampToValueAtTime(.0001,t+4.8);
- [1,1.0025].forEach(r=>{const o=c.createOscillator();o.type='sawtooth';o.frequency.value=f*r;o.connect(lp);o.start(t);o.stop(t+4.9)});lp.connect(e);e.connect(A.master)}
-let tick=null,next=0,step=0;const seq=[98,130.81,130.81,65.41];
-function sched(){const c=A.ctx;while(next<c.currentTime+.6){pluck(seq[step%4],next);step++;next+=1.2;if(step%14===0&&Math.random()<.75)setTimeout(()=>A.on&&bell(700+Math.random()*250,.12),400)}}
-function droneOn(){const c=A.ctx;[[65.41,.045],[130.81,.022],[196,.01]].forEach(([f,g])=>{const o=c.createOscillator(),e=c.createGain(),l=c.createOscillator(),lg=c.createGain();o.frequency.value=f;e.gain.value=g;l.frequency.value=.08+Math.random()*.1;lg.gain.value=g*.5;l.connect(lg);lg.connect(e.gain);o.connect(e);e.connect(A.master);o.start();l.start()});A.drone=true}
-function setSound(on){const c=ac();c.resume();A.on=on;const t=c.currentTime;A.master.gain.cancelScheduledValues(t);A.master.gain.setTargetAtTime(on?.9:.0001,t,on?.9:.2);
- if(on&&!tick){if(!A.drone)droneOn();next=c.currentTime+.4;tick=setInterval(sched,200)}if(!on&&tick){clearInterval(tick);tick=null}
- $('#snd').classList.toggle('on',on);$('#snd').setAttribute('aria-pressed',String(on))}
+function shankh(v=.6){const c=ac();c.resume();const t=c.currentTime+.03,d=3.4,out=c.createGain(),lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2600;lp.connect(out);out.connect(A.fx);
+ out.gain.setValueAtTime(0,t);out.gain.linearRampToValueAtTime(v*.22,t+.45);out.gain.setValueAtTime(v*.22,t+d-.9);out.gain.exponentialRampToValueAtTime(.0001,t+d);
+ const lfo=c.createOscillator(),lg=c.createGain();lfo.frequency.value=5.2;lg.gain.value=2.5;lfo.connect(lg);lfo.start(t);lfo.stop(t+d);
+ [[1,1],[2.005,.35],[3.01,.12]].forEach(([r,g])=>{const o=c.createOscillator(),e=c.createGain();o.type='sawtooth';o.frequency.setValueAtTime(185*r,t);o.frequency.linearRampToValueAtTime(220*r,t+.4);o.frequency.setValueAtTime(220*r,t+d-.7);o.frequency.linearRampToValueAtTime(207*r,t+d);lg.connect(o.frequency);e.gain.value=g;o.connect(e);
+  [[640,5,.9],[1250,7,.5]].forEach(([f,q,a])=>{const bp=c.createBiquadFilter(),bg=c.createGain();bp.type='bandpass';bp.frequency.value=f;bp.Q.value=q;bg.gain.value=a;e.connect(bp);bp.connect(bg);bg.connect(lp)});o.start(t);o.stop(t+d+.1)});
+ const nb=c.createBuffer(1,c.sampleRate*d,c.sampleRate),nd=nb.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;const ns=c.createBufferSource(),nf=c.createBiquadFilter(),ng=c.createGain();ns.buffer=nb;nf.type='bandpass';nf.frequency.value=1500;nf.Q.value=1.2;ng.gain.value=.05;ns.connect(nf);nf.connect(ng);ng.connect(lp);ns.start(t)}
+let tick=null;const vol=()=>+$('#vol').value/100;
+function setSound(on){const c=ac();c.resume();A.on=on;const t=c.currentTime;
+ if(!A.bgm){A.bgm=$('#bgm');const s=c.createMediaElementSource(A.bgm);A.mg=c.createGain();A.mg.gain.value=.0001;s.connect(A.mg);A.mg.connect(c.destination)}
+ A.mg.gain.cancelScheduledValues(t);A.mg.gain.setTargetAtTime(on?vol():.0001,t,on?1.4:.25);
+ if(on){A.bgm.play().catch(()=>{});if(!tick)tick=setInterval(()=>Math.random()<.3&&bell(700+Math.random()*250,.07),7000)}else{clearInterval(tick);tick=null;setTimeout(()=>!A.on&&A.bgm.pause(),1000)}
+ $('#snd').classList.toggle('on',on);$('#snd').setAttribute('aria-pressed',String(on));$('.vol').classList.toggle('on',on)}
+$('#vol').addEventListener('input',e=>e.target.style.setProperty('--p',e.target.value+'%'));
+$('#vol').addEventListener('input',()=>{if(!A.on)setSound(true);else A.mg.gain.setTargetAtTime(vol(),A.ctx.currentTime,.08)});
 document.addEventListener('visibilitychange',()=>{if(!A.ctx)return;document.hidden?A.ctx.suspend():A.on&&A.ctx.resume()});
 
 /* boot */
