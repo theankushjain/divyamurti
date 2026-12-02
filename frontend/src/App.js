@@ -1,57 +1,52 @@
-import { useEffect } from "react";
 import "@/App.css";
+import "@/admin.css";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-import axios from "axios";
-import { HOME } from "@/constants/testIds";
+import { HelmetProvider } from "react-helmet-async";
+import { Toaster } from "@/components/ui/sonner";
+import SiteLayout from "@/components/site/SiteLayout";
+import Home from "@/pages/Home";
+import Murtis from "@/pages/Murtis";
+import MurtiDetail from "@/pages/MurtiDetail";
+import Journal from "@/pages/Journal";
+import Article from "@/pages/Article";
+import About from "@/pages/About";
+import NotFound from "@/pages/NotFound";
+import { AuthProvider, Protected } from "@/admin/auth";
+import AdminLogin from "@/admin/AdminLogin";
+import AdminLayout from "@/admin/AdminLayout";
+import AdminOverview from "@/admin/AdminOverview";
+import AdminEnquiries from "@/admin/AdminEnquiries";
+import AdminIdols from "@/admin/AdminIdols";
+import AdminPosts from "@/admin/AdminPosts";
+import PostEditor from "@/admin/PostEditor";
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
-const API = `${BACKEND_URL}/api`;
-
-const Home = () => {
-  const helloWorldApi = async () => {
-    try {
-      const response = await axios.get(`${API}/`);
-      console.log(response.data.message);
-    } catch (e) {
-      console.error(e, `errored out requesting / api`);
-    }
-  };
-
-  useEffect(() => {
-    helloWorldApi();
-  }, []);
-
+export default function App() {
   return (
-    // The marker attribute below lets the platform probe detect the stock splash — remove it with this page
-    <div data-emergent-splash>
-      <header className="App-header">
-        <a
-          data-testid={HOME.emergentLink}
-          className="App-link"
-          href="https://emergent.sh"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <img src="https://avatars.githubusercontent.com/in/1201222?s=120&u=2686cf91179bbafbc7a71bfbc43004cf9ae1acea&v=4" />
-        </a>
-        <p className="mt-5">Building something incredible ~!</p>
-      </header>
-    </div>
-  );
-};
-
-function App() {
-  return (
-    <div className="App">
+    <HelmetProvider>
       <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Home />}>
-            <Route index element={<Home />} />
-          </Route>
-        </Routes>
+        <AuthProvider>
+          <Routes>
+            <Route element={<SiteLayout />}>
+              <Route index element={<Home />} />
+              <Route path="murtis" element={<Murtis />} />
+              <Route path="murtis/:slug" element={<MurtiDetail />} />
+              <Route path="journal" element={<Journal />} />
+              <Route path="journal/:slug" element={<Article />} />
+              <Route path="about" element={<About />} />
+              <Route path="*" element={<NotFound />} />
+            </Route>
+            <Route path="admin/login" element={<AdminLogin />} />
+            <Route path="admin" element={<Protected><AdminLayout /></Protected>}>
+              <Route index element={<AdminOverview />} />
+              <Route path="enquiries" element={<AdminEnquiries />} />
+              <Route path="murtis" element={<AdminIdols />} />
+              <Route path="journal" element={<AdminPosts />} />
+              <Route path="journal/:id" element={<PostEditor />} />
+            </Route>
+          </Routes>
+        </AuthProvider>
+        <Toaster position="top-center" richColors />
       </BrowserRouter>
-    </div>
+    </HelmetProvider>
   );
 }
-
-export default App;

@@ -7,29 +7,29 @@ I also want the website to have an Indian temple like feel which looks really ae
 Give me a index2.html having the design of website so that I can get a feel of website without backend, only then I will be able to take a decision.
 Use emilkowalski and impeccable skills to build this website design to give it a feel of temple
 
-## User choices
-- Warm ivory marble + saffron / vermilion / gold
-- Preview pages: Home, Catalogue, Idol detail + enquiry, Blog, About/Contact
-- Enquiry: slide-in panel on idol detail
-- English with Sanskrit/Hindi accents
-- No WhatsApp button (form only)
+Later: temple sounds; user's uploaded music as background (low default volume + slider); conch on submit added then removed; "Approve And Build".
 
-## Architecture (proposed, awaiting approval)
-- Frontend: React + Tailwind + framer-motion + Lenis, pre-rendered public pages for SEO (meta, OG, JSON-LD Product/Article/Breadcrumb, sitemap.xml, robots.txt, clean URLs /murtis/:slug, /journal/:slug)
-- Backend: FastAPI + MongoDB. Collections: idols, enquiries, posts, admins
-- Images: object storage, auto-converted to WebP + resized, lazy-loaded
-- Admin: JWT login (single admin, seeded via env), dashboard: enquiries (status, export CSV), idols CRUD + multi-image upload, blog CRUD with rich text + SEO fields
-- Optional: email notification on new enquiry (Resend)
+## User choices
+- Ivory marble + saffron / vermilion / gold; English with Sanskrit/Hindi accents; slide-in enquiry panel; form only (no WhatsApp)
+- Admin login: email + password, single admin only
+
+## Architecture
+- Frontend: React (CRA) + framer-motion + Lenis + react-helmet-async + react-query. Design CSS in src/App.css (ported from index2.html), admin styles in src/admin.css
+- Routes: / , /murtis (?deity=), /murtis/:slug, /journal, /journal/:slug, /about, /admin/login, /admin (overview, enquiries, murtis, journal, journal/:id)
+- Backend: FastAPI (server.py), MongoDB collections users, login_attempts, idols, posts, enquiries, files
+- Auth: JWT httpOnly cookies (access 2h + refresh 7d), bcrypt, brute-force lockout (5 tries / 15 min), admin seeded from env
+- Images: Emergent object storage; uploads auto-converted to WebP (max 1600px), served via /api/files/{path} with long cache
+- SEO: static head (title, description, canonical https://divyamurti.com, OG/Twitter, Organization JSON-LD, noscript), per-route Helmet meta, Product + Breadcrumb + Article JSON-LD, robots.txt, llms.txt, dynamic /api/sitemap.xml
+- Sound: Web Audio bells + user's uploaded music (public asset URL), off until visitor opts in
 
 ## Implemented
-- 2026-12-02: Design preview `/app/frontend/public/index2.html` (served at /index2.html). Temple-door intro, masked hero reveal, 3D tilt + spotlight hero, mandala, marquee, bento, arch-framed cards, craft section w/ parallax, journal, article w/ TOC+FAQ, about/contact, slide-in enquiry drawer (front-end only, NOT saved). 7 AI-generated placeholder idol images in /public/preview.
-- 2026-12-02: Temple sounds added to preview (Web Audio synthesis, no audio files): "Enter the temple" (with sound) / "Enter quietly" door gate, bell on door open, tanpura + drone ambience with distant bells, nav sound toggle, clickable swinging hero bell, bell on enquiry success, falling marigold petals in hero. Admin login choice: email + password, single admin.
-- 2026-12-02: Replaced synthesized tanpura/drone with user's uploaded music (public asset URL, loops, default volume 18%, fades in), added volume slider in nav, synthesized shankh (conch) on enquiry submit when sound is on (shankh later removed at user request).
+- 2026-12-02: Design preview index2.html (+ sounds, music, slider)
+- 2026-12-02: Full build — public site (home w/ temple doors intro, hero, bento, featured, craft, journal, CTA; catalogue w/ filters+search; idol detail w/ gallery, sizes, enquiry drawer; journal list & article w/ TOC; about/contact w/ form), backend APIs, admin dashboard (stats, enquiry inbox w/ status/notes/delete/CSV export, murti CRUD with multi-image upload & cover, journal CRUD w/ rich editor, cover, SEO fields + Google preview, draft/publish). Seeded 6 idols + 3 articles using placeholder images.
 
 ## Backlog
-- P0: Approve design → build React site, FastAPI APIs, admin auth, enquiries, idol CRUD + uploads, blog CRUD
-- P1: SEO pre-rendering, sitemap, schema markup, email alert on enquiry
-- P2: Hindi language toggle, enquiry CSV export, analytics
+- P1: Email alert to admin on new enquiry; real contact details/founding story; real idol photos; share image 1200x630
+- P1: Admin password change screen
+- P2: Hindi language toggle, aarti mode, remember sound preference, testimonials
 
 ## Next tasks
-- Await user approval / feedback on index2.html
+- User to replace placeholders and photos; deploy with "Search Engine Crawling" toggle on; connect divyamurti.com domain; submit sitemap in Google Search Console

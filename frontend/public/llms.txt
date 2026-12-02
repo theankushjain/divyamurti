@@ -1,0 +1,9 @@
+# Divya Murti
+
+> Divya Murti (divyamurti.com) is a marketplace for hand-carved Makrana marble idols (murtis) of Hindu gods and goddesses, made by artisan families in Rajasthan, India, for home mandirs and temples. Visitors browse murtis and send an enquiry for size, finish and price.
+
+## Key pages
+- [Home](https://divyamurti.com/): collections, featured murtis and the carving process
+- [Murti collection](https://divyamurti.com/murtis): all idols, filterable by deity (Ganesha, Krishna, Lakshmi, Shiva, Durga, Ram Darbar)
+- [Journal](https://divyamurti.com/journal): guides on murti sizes, Vastu placement and Makrana marble
+- [About & Contact](https://divyamurti.com/about): the artisans and the enquiry form
