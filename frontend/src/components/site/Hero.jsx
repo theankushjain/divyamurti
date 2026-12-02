@@ -21,12 +21,12 @@ const Mandala = () => {
   return <svg className="mandala" viewBox="-200 -200 400 400" aria-hidden="true">{paths}</svg>;
 };
 
-const Petals = () => {
-  const items = useMemo(() => Array.from({ length: window.innerWidth < 640 ? 9 : 18 }, (_, i) => {
-    const s = 8 + Math.random() * 10;
-    return <i key={i} style={{ left: `${Math.random() * 100}%`, width: s, height: s * 1.3, background: ["#F2A33A", "#E8822A", "#D9661F", "#C2361F", "#F5C04A"][(Math.random() * 5) | 0], "--dx": `${(Math.random() * 2 - 1) * 120}px`, animationDuration: `${10 + Math.random() * 10}s`, animationDelay: `${-Math.random() * 20}s` }} />;
+const LightRays = () => {
+  const dust = useMemo(() => Array.from({ length: window.innerWidth < 640 ? 22 : 46 }, (_, i) => {
+    const s = 2.5 + Math.random() * 4, d = 14 + Math.random() * 16;
+    return <i key={i} style={{ right: `${Math.random() * 60}%`, top: `${Math.random() * 85}%`, width: s, height: s, "--dx": `${(Math.random() * 2 - 1) * 60}px`, "--dy": `${-30 - Math.random() * 90}px`, animationDuration: `${d}s, ${2 + Math.random() * 3}s`, animationDelay: `${-Math.random() * d}s, ${-Math.random() * 3}s` }} />;
   }), []);
-  return <div className="petals" aria-hidden="true">{items}</div>;
+  return <div className="lrays" aria-hidden="true"><span className="beam" /><span className="beam" /><span className="beam" />{dust}</div>;
 };
 
 const Ghanta = () => {
@@ -56,7 +56,7 @@ export const Hero = ({ idol }) => {
 
   return (
     <div className="hero" ref={hero} onPointerMove={move} onPointerLeave={() => { if (arch.current) arch.current.style.transform = ""; }}>
-      <Petals />
+      <LightRays />
       <div className="wrap">
         <div>
           <p className="shloka"><i /><Line ready={ready} d={0}>वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ</Line></p>

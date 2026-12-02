@@ -347,9 +347,16 @@ body.dopen .scrim{opacity:1;pointer-events:auto}body.dopen .drawer{transform:non
 .ghanta.ring{animation:ring 1.6s var(--ease)}
 @keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
 @keyframes ring{0%{transform:rotate(0)}12%{transform:rotate(24deg)}32%{transform:rotate(-18deg)}52%{transform:rotate(11deg)}72%{transform:rotate(-6deg)}100%{transform:rotate(0)}}
-.petals{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
-.petals i{position:absolute;top:-30px;border-radius:80% 0 80% 0;opacity:.8;animation:fall linear infinite}
-@keyframes fall{0%{transform:translate3d(0,-5vh,0) rotate(0)}100%{transform:translate3d(var(--dx),110vh,0) rotate(600deg)}}
+.lrays{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.lrays .beam{position:absolute;top:-30%;right:-10%;width:55%;height:170%;transform-origin:top right;transform:rotate(28deg);background:linear-gradient(90deg,transparent,rgba(255,206,120,.42) 50%,transparent);filter:blur(18px);animation:beam 9s ease-in-out infinite alternate}
+.lrays .beam:nth-child(2){width:22%;right:18%;animation-duration:12s;animation-delay:-4s;opacity:.8}
+.lrays .beam:nth-child(3){width:12%;right:38%;animation-duration:10s;animation-delay:-7s;opacity:.6}
+.lrays::after{content:"";position:absolute;top:-20%;right:-15%;width:70%;height:90%;background:radial-gradient(ellipse at top right,rgba(255,233,180,.55),transparent 65%);pointer-events:none}
+@keyframes beam{0%{opacity:.45;transform:rotate(26deg) translateX(0)}100%{opacity:1;transform:rotate(31deg) translateX(-30px)}}
+.lrays i{position:absolute;border-radius:50%;background:radial-gradient(circle,#FFF6D6 0,#D9A441 40%,rgba(217,164,65,0) 72%);box-shadow:0 0 8px 1px rgba(217,164,65,.75);animation:dust linear infinite,twinkle ease-in-out infinite alternate}
+@keyframes dust{0%{transform:translate3d(0,0,0)}50%{transform:translate3d(var(--dx),calc(var(--dy) * .5),0)}100%{transform:translate3d(calc(var(--dx) * -.4),var(--dy),0)}}
+@keyframes twinkle{0%{opacity:.15}100%{opacity:.95}}
+@media (prefers-reduced-motion:reduce){.lrays i{display:none}}
 .hero .wrap{z-index:1}
 
 /* preview banner */
