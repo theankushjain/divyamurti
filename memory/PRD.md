@@ -23,6 +23,7 @@ Use emilkowalski and impeccable skills to build this website design to give it a
 
 ## Implemented
 - 2026-12-02: Design preview `/app/frontend/public/index2.html` (served at /index2.html). Temple-door intro, masked hero reveal, 3D tilt + spotlight hero, mandala, marquee, bento, arch-framed cards, craft section w/ parallax, journal, article w/ TOC+FAQ, about/contact, slide-in enquiry drawer (front-end only, NOT saved). 7 AI-generated placeholder idol images in /public/preview.
+- 2026-12-02: Temple sounds added to preview (Web Audio synthesis, no audio files): "Enter the temple" (with sound) / "Enter quietly" door gate, bell on door open, tanpura + drone ambience with distant bells, nav sound toggle, clickable swinging hero bell, bell on enquiry success, falling marigold petals in hero. Admin login choice: email + password, single admin.
 
 ## Backlog
 - P0: Approve design → build React site, FastAPI APIs, admin auth, enquiries, idol CRUD + uploads, blog CRUD
