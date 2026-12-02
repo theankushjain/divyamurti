@@ -26,6 +26,7 @@ Later: temple sounds; user's uploaded music as background (low default volume + 
 - 2026-12-02: Design preview index2.html (+ sounds, music, slider)
 - 2026-12-02: Full build — public site (home w/ temple doors intro, hero, bento, featured, craft, journal, CTA; catalogue w/ filters+search; idol detail w/ gallery, sizes, enquiry drawer; journal list & article w/ TOC; about/contact w/ form), backend APIs, admin dashboard (stats, enquiry inbox w/ status/notes/delete/CSV export, murti CRUD with multi-image upload & cover, journal CRUD w/ rich editor, cover, SEO fields + Google preview, draft/publish). Seeded 6 idols + 3 articles using placeholder images.
 - 2026-12-02: Removed falling petals from hero; replaced with temple-window light rays (3 soft shimmering beams from top-right) + drifting, twinkling gold dust (46 desktop / 22 phone, hidden for reduced-motion).
+- 2026-12-02: Gold dust swirls away from the mouse in the hero (desktop only) and drifts back. Replaced the deity-name marquee with a Shloka band: Shanti Mantra (सर्वे भवन्तु सुखिनः…) lighting word by word in maroon/gold on scroll, English meaning below, Hindu swastik symbols on both sides (one on phones). No leaf/lotus icons.
 
 ## Backlog
 - P1: Email alert to admin on new enquiry; real contact details/founding story; real idol photos; share image 1200x630

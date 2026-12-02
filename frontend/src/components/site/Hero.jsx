@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useOutletContext } from "react-router-dom";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { bell } from "@/lib/sound";
@@ -22,11 +22,42 @@ const Mandala = () => {
 };
 
 const LightRays = () => {
+  const ref = useRef(null);
   const dust = useMemo(() => Array.from({ length: window.innerWidth < 640 ? 22 : 46 }, (_, i) => {
     const s = 2.5 + Math.random() * 4, d = 14 + Math.random() * 16;
-    return <i key={i} style={{ right: `${Math.random() * 60}%`, top: `${Math.random() * 85}%`, width: s, height: s, "--dx": `${(Math.random() * 2 - 1) * 60}px`, "--dy": `${-30 - Math.random() * 90}px`, animationDuration: `${d}s, ${2 + Math.random() * 3}s`, animationDelay: `${-Math.random() * d}s, ${-Math.random() * 3}s` }} />;
+    return <b key={i} style={{ right: `${Math.random() * 60}%`, top: `${Math.random() * 85}%` }}><i style={{ width: s, height: s, "--dx": `${(Math.random() * 2 - 1) * 60}px`, "--dy": `${-30 - Math.random() * 90}px`, animationDuration: `${d}s, ${2 + Math.random() * 3}s`, animationDelay: `${-Math.random() * d}s, ${-Math.random() * 3}s` }} /></b>;
   }), []);
-  return <div className="lrays" aria-hidden="true"><span className="beam" /><span className="beam" /><span className="beam" />{dust}</div>;
+
+  useEffect(() => {
+    const box = ref.current, hero = box?.parentElement;
+    if (!hero || !window.matchMedia("(pointer:fine)").matches || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
+    const els = [...box.querySelectorAll("b")];
+    const st = els.map(() => ({ x: 0, y: 0, vx: 0, vy: 0 }));
+    const R = 160;
+    let m = null, raf = 0;
+    const tick = () => {
+      let moving = false;
+      els.forEach((el, i) => {
+        const s = st[i];
+        if (m) {
+          const dx = el.offsetLeft + s.x - m.x, dy = el.offsetTop + s.y - m.y, d = Math.hypot(dx, dy) || 1;
+          if (d < R) { const f = (1 - d / R) * 1.4; s.vx += (dx / d) * f - (dy / d) * f * 0.7; s.vy += (dy / d) * f + (dx / d) * f * 0.7; }
+        }
+        s.vx = (s.vx - s.x * 0.01) * 0.93; s.vy = (s.vy - s.y * 0.01) * 0.93;
+        s.x += s.vx; s.y += s.vy;
+        if (Math.abs(s.x) + Math.abs(s.y) + Math.abs(s.vx) + Math.abs(s.vy) > 0.05) moving = true;
+        el.style.transform = `translate3d(${s.x}px,${s.y}px,0)`;
+      });
+      raf = m || moving ? requestAnimationFrame(tick) : 0;
+    };
+    const move = (e) => { const hb = hero.getBoundingClientRect(); m = { x: e.clientX - hb.left, y: e.clientY - hb.top }; if (!raf) raf = requestAnimationFrame(tick); };
+    const leave = () => { m = null; };
+    hero.addEventListener("pointermove", move);
+    hero.addEventListener("pointerleave", leave);
+    return () => { hero.removeEventListener("pointermove", move); hero.removeEventListener("pointerleave", leave); cancelAnimationFrame(raf); };
+  }, []);
+
+  return <div className="lrays" ref={ref} aria-hidden="true"><span className="beam" /><span className="beam" /><span className="beam" />{dust}</div>;
 };
 
 const Ghanta = () => {

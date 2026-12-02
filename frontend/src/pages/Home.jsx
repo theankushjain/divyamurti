@@ -4,18 +4,9 @@ import { fetchIdols, fetchPosts, img } from "@/lib/api";
 import { Hero } from "@/components/site/Hero";
 import { Reveal } from "@/components/site/Reveal";
 import { IdolCard, PostCard } from "@/components/site/Cards";
-import { Lotus } from "@/components/site/Icons";
+import { ShlokaBand } from "@/components/site/ShlokaBand";
 import { Seo } from "@/components/site/Seo";
 import { Craft } from "@/components/site/Craft";
-
-const WORDS = ["Ganesha", "श्री गणेश", "Krishna", "राधे कृष्ण", "Lakshmi", "शिव", "Durga", "राम दरबार", "Hanuman", "सरस्वती"];
-
-const Marquee = () => {
-  const row = WORDS.map((w, i) => (/[\u0900-\u097F]/.test(w)
-    ? <span key={i}><span className="deva">{w}</span><Lotus /></span>
-    : <span key={i}>{w}<Lotus /></span>));
-  return <div className="marquee" aria-hidden="true"><div className="track">{row}{row}</div></div>;
-};
 
 const Head = ({ eyebrow, hi, title, children, id }) => (
   <div className="shead">
@@ -56,7 +47,7 @@ export default function Home() {
       <Seo title="Makrana Marble God Idols, Hand-carved | Divya Murti" path="/"
         description="Hand-carved Makrana marble idols of Ganesha, Krishna, Lakshmi, Shiva, Durga and Ram Darbar, made by Rajasthan artisans for homes and temples. Enquire today." />
       <Hero idol={featured[0]} />
-      <Marquee />
+      <ShlokaBand />
 
       {idols.length > 0 && (
         <section className="pad" aria-labelledby="col-h"><div className="wrap">
